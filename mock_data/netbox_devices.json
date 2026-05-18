@@ -1,0 +1,34 @@
+[
+    {
+        "hostname": "FW-DC1",
+        "site": "Bangalore",
+        "role": "Firewall",
+        "vendor": "Fortinet",
+        "management_ip": "10.1.1.1",
+        "status": "ACTIVE"
+    },
+    {
+        "hostname": "RTR-BRANCH-1",
+        "site": "Mumbai",
+        "role": "Router",
+        "vendor": "Cisco",
+        "management_ip": "10.2.2.1",
+        "status": "ACTIVE"
+    },
+    {
+        "hostname": "SW-CORE-01",
+        "site": "Chennai",
+        "role": "Core Switch",
+        "vendor": "Juniper",
+        "management_ip": "10.3.3.1",
+        "status": "ACTIVE"
+    },
+    {
+        "hostname": "VPN-GW-01",
+        "site": "Hyderabad",
+        "role": "VPN Gateway",
+        "vendor": "Palo Alto",
+        "management_ip": "10.4.4.1",
+        "status": "DEGRADED"
+    }
+]

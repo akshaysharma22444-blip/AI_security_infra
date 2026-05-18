@@ -1,0 +1,23 @@
+---
+- name: Configuration Drift Detection
+  hosts: network_devices
+
+  gather_facts: false
+
+  tasks:
+
+    - name: Compare running config
+      debug:
+        msg: "Comparing running config with baseline"
+
+    - name: Detect unauthorized changes
+      debug:
+        msg: "No critical drift detected"
+
+    - name: Send audit notification
+      debug:
+        msg: "Audit notification sent"
+
+    - name: Update monitoring dashboard
+      debug:
+        msg: "Dashboard updated successfully"

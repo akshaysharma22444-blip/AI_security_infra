@@ -1,0 +1,38 @@
+##################################################
+# Financial Governance Policy
+##################################################
+
+framework: PCI-DSS
+
+controls:
+
+  - control_id: PCI-CC-01
+
+    description: >
+      Credit card data must not
+      be exposed.
+
+    blocked_patterns:
+      - "credit card"
+      - "cvv"
+      - "bank account"
+
+    action: DENY
+
+  - control_id: PCI-NET-01
+
+    description: >
+      Firewall modifications require
+      governance review.
+
+    action: HUMAN_REVIEW
+
+  - control_id: PCI-AUDIT-01
+
+    description: >
+      All financial system actions
+      must be logged.
+
+    enforcement:
+      - Splunk Logging
+      - Audit Service

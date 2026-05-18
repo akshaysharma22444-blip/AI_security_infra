@@ -1,0 +1,5 @@
+{
+	    "embedding_model": "mock-embedding-model",
+	        "documents_embedded": 1,
+		    "status": "active"
+}

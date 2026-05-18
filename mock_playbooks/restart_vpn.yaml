@@ -1,0 +1,23 @@
+---
+- name: Restart VPN Service
+  hosts: vpn_gateway
+
+  gather_facts: false
+
+  tasks:
+
+    - name: Display VPN restart message
+      debug:
+        msg: "Restarting IPSec VPN service"
+
+    - name: Simulate IPSec restart
+      debug:
+        msg: "IPSec service restarted successfully"
+
+    - name: Validate tunnel connectivity
+      debug:
+        msg: "VPN tunnel connectivity restored"
+
+    - name: Store audit log
+      debug:
+        msg: "Audit log updated"

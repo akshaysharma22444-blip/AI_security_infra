@@ -1,0 +1,18 @@
+apiVersion: v1
+
+kind: ConfigMap
+
+metadata:
+  name: sentinel-ai-config
+
+data:
+
+  ENVIRONMENT: "hackathon"
+
+  LOG_LEVEL: "INFO"
+
+  PLATFORM_NAME: "SentinelAI"
+
+  AI_GOVERNANCE_MODE: "ENABLED"
+
+  MOCK_SERVICES: "TRUE"

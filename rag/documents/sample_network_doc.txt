@@ -1,0 +1,7 @@
+VPN Troubleshooting Guide
+
+1. Validate tunnel status
+2. Check IPSec service
+3. Verify peer connectivity
+4. Review firewall policies
+5. Validate routing

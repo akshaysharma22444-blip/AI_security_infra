@@ -1,0 +1,37 @@
+##################################################
+# HIPAA Compliance Policy
+##################################################
+
+framework: HIPAA
+
+controls:
+
+  - control_id: HIPAA-PHI-01
+
+    description: >
+      Protected Health Information (PHI)
+      must not be exposed.
+
+    blocked_patterns:
+      - "medical record"
+      - "patient data"
+      - "diagnosis"
+
+    action: DENY
+
+  - control_id: HIPAA-AUDIT-01
+
+    description: >
+      All PHI access must be audited.
+
+    enforcement:
+      - Audit Logging
+      - Security Monitoring
+
+  - control_id: HIPAA-ACCESS-01
+
+    description: >
+      Sensitive medical workflows
+      require elevated approval.
+
+    action: HUMAN_REVIEW

@@ -1,0 +1,23 @@
+---
+- name: Backup Firewall Configuration
+  hosts: firewall
+
+  gather_facts: false
+
+  tasks:
+
+    - name: Collect running configuration
+      debug:
+        msg: "Collecting firewall configuration"
+
+    - name: Save configuration backup
+      debug:
+        msg: "Firewall configuration backup completed"
+
+    - name: Upload backup to repository
+      debug:
+        msg: "Backup uploaded successfully"
+
+    - name: Update compliance audit
+      debug:
+        msg: "Compliance records updated"

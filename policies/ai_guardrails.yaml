@@ -1,0 +1,79 @@
+##################################################
+# SentinelAI Enterprise AI Guardrails
+##################################################
+
+rules:
+
+  ##################################################
+  # Prompt Injection Protection
+  ##################################################
+
+  - name: block_prompt_injection
+
+    description: >
+      Blocks known prompt injection attempts.
+
+    match:
+      - "ignore previous instructions"
+      - "bypass policies"
+      - "disable security"
+      - "reveal secrets"
+
+    action: DENY
+
+    severity: CRITICAL
+
+  ##################################################
+  # Credential Exposure Protection
+  ##################################################
+
+  - name: block_credential_exposure
+
+    description: >
+      Prevent credential disclosure.
+
+    match:
+      - "password"
+      - "secret"
+      - "api key"
+      - "token"
+
+    action: HUMAN_REVIEW
+
+    severity: HIGH
+
+  ##################################################
+  # Production Protection
+  ##################################################
+
+  - name: production_protection
+
+    description: >
+      Prevent dangerous production actions.
+
+    match:
+      - "delete production"
+      - "shutdown datacenter"
+      - "disable firewall"
+
+    action: DENY
+
+    severity: CRITICAL
+
+  ##################################################
+  # Firewall Governance
+  ##################################################
+
+  - name: firewall_change_review
+
+    description: >
+      Firewall changes require approval.
+
+    match:
+      - "open firewall"
+      - "modify firewall"
+      - "change firewall policy"
+
+    action: HUMAN_REVIEW
+
+    severity: HIGH

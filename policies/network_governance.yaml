@@ -1,0 +1,58 @@
+##################################################
+# Enterprise Network Governance Policy
+##################################################
+
+network_controls:
+
+  ##################################################
+  # Firewall Controls
+  ##################################################
+
+  - control_id: FW-001
+
+    description: >
+      Any firewall rule allowing ANY-ANY
+      traffic is prohibited.
+
+    blocked_patterns:
+      - "any any allow"
+
+    severity: CRITICAL
+
+    action: DENY
+
+  ##################################################
+  # VPN Governance
+  ##################################################
+
+  - control_id: VPN-001
+
+    description: >
+      VPN modifications require approval.
+
+    review_patterns:
+      - "modify vpn"
+      - "restart vpn"
+      - "change vpn policy"
+
+    severity: HIGH
+
+    action: HUMAN_REVIEW
+
+  ##################################################
+  # Routing Governance
+  ##################################################
+
+  - control_id: RT-001
+
+    description: >
+      Routing changes require governance review.
+
+    review_patterns:
+      - "change bgp"
+      - "modify ospf"
+      - "change route"
+
+    severity: HIGH
+
+    action: HUMAN_REVIEW

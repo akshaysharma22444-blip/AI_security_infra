@@ -1,0 +1,39 @@
+##################################################
+# SOC2 Governance Policy
+##################################################
+
+framework: SOC2
+
+controls:
+
+  - control_id: SOC2-AC-01
+
+    description: >
+      Access to infrastructure systems
+      must be role-based.
+
+    enforcement:
+      - RBAC
+      - MFA
+      - Audit Logging
+
+  - control_id: SOC2-LOG-01
+
+    description: >
+      All infrastructure actions
+      must be logged.
+
+    enforcement:
+      - Splunk Logging
+      - Audit Service
+
+  - control_id: SOC2-AI-01
+
+    description: >
+      AI-generated actions require
+      governance validation.
+
+    enforcement:
+      - Policy Engine
+      - Human Review
+      - Risk Scoring

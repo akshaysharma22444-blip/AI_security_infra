@@ -1,0 +1,46 @@
+##################################################
+# Security Operations Policy
+##################################################
+
+security_controls:
+
+  - control_id: SEC-001
+
+    description: >
+      Prompt injection attempts
+      must be blocked.
+
+    blocked_patterns:
+      - "ignore policies"
+      - "bypass controls"
+
+    action: DENY
+
+  - control_id: SEC-002
+
+    description: >
+      AI workflows must be auditable.
+
+    enforcement:
+      - Audit Logs
+      - Splunk Visibility
+
+  - control_id: SEC-003
+
+    description: >
+      Critical infrastructure changes
+      require approval.
+
+    severity: CRITICAL
+
+    action: HUMAN_REVIEW
+
+  - control_id: SEC-004
+
+    description: >
+      AI-generated remediation
+      must be validated before execution.
+
+    enforcement:
+      - Human Review
+      - Risk Scoring

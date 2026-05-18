@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+
+kind: Deployment
+
+metadata:
+  name: sentinel-ai
+
+  labels:
+    app: sentinel-ai
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: sentinel-ai
+
+  template:
+
+    metadata:
+      labels:
+        app: sentinel-ai
+
+    spec:
+
+      containers:
+
+        - name: sentinel-ai
+
+          image: sentinel-ai:latest
+
+          imagePullPolicy: Never
+
+          ports:
+            - containerPort: 8000
+
+          env:
+
+            - name: GEMINI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: sentinel-ai-secret
+                  key: GEMINI_API_KEY
+
+          resources:
+
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+
+          livenessProbe:
+
+            httpGet:
+              path: /
+              port: 8000
+
+            initialDelaySeconds: 15
+            periodSeconds: 10
+
+          readinessProbe:
+
+            httpGet:
+              path: /
+              port: 8000
+
+            initialDelaySeconds: 5
+            periodSeconds: 5
+
+      restartPolicy: Always

@@ -1,0 +1,29 @@
+[
+    {
+        "timestamp": "2026-05-17 10:15:20",
+        "severity": "HIGH",
+        "event_type": "PROMPT_INJECTION",
+        "user": "akshay",
+        "source_ip": "10.10.10.5",
+        "description": "Prompt injection attempt blocked by policy engine",
+        "blocked": true
+    },
+    {
+        "timestamp": "2026-05-17 10:18:42",
+        "severity": "MEDIUM",
+        "event_type": "VPN_ALERT",
+        "user": "network-agent",
+        "source_ip": "10.1.1.1",
+        "description": "VPN tunnel instability detected",
+        "blocked": false
+    },
+    {
+        "timestamp": "2026-05-17 10:25:11",
+        "severity": "CRITICAL",
+        "event_type": "FIREWALL_CHANGE",
+        "user": "admin",
+        "source_ip": "10.2.2.5",
+        "description": "Unauthorized firewall modification attempt detected",
+        "blocked": true
+    }
+]

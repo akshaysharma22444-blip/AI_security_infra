@@ -1,0 +1,30 @@
+apiVersion: networking.k8s.io/v1
+
+kind: Ingress
+
+metadata:
+  name: sentinel-ai-ingress
+
+  annotations:
+    kubernetes.io/ingress.class: "gce"
+
+spec:
+
+  rules:
+
+    - host: sentinel-ai.local
+
+      http:
+
+        paths:
+
+          - path: /
+            pathType: Prefix
+
+            backend:
+
+              service:
+                name: sentinel-ai-service
+
+                port:
+                  number: 80
